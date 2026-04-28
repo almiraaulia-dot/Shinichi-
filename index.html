@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keajaiban Bawah Laut</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ocean">
+        <div class="bubbles-container" id="bubbles"></div>
+        
+        <header>
+            <h1 class="title">Eksplorasi Samudera</h1>
+            <p class="subtitle">Sentuh layar untuk membuat riak air</p>
+        </header>
+
+        <main class="content">
+            <div class="card">
+                <h2>Terumbu Karang</h2>
+                <p>Rumah bagi ribuan spesies laut yang berwarna-warni.</p>
+            </div>
+            <div class="card">
+                <h2>Palung Laut</h2>
+                <p>Misteri terdalam yang belum sepenuhnya terjamah manusia.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background: linear-gradient(180deg, #1cb5e0 0%, #000851 100%);
+    height: 100vh;
+}
+
+.ocean {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+}
+
+.title {
+    font-size: 3rem;
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.content {
+    display: flex;
+    gap: 20px;
+    margin-top: 50px;
+    z-index: 10;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    width: 250px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Style untuk Gelembung */
+.bubble {
+    position: absolute;
+    bottom: -50px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: rise var(--time) infinite ease-in;
+}
+
+@keyframes rise {
+    0% { bottom: -50px; transform: translateX(0); opacity: 0.7; }
+    100% { bottom: 100vh; transform: translateX(var(--distance)); opacity: 0; }
+}
+const bubbleContainer = document.getElementById('bubbles');
+
+function createBubble() {
+    const bubble = document.createElement('div');
+    const size = Math.random() * 40 + 10 + "px";
+    const speed = Math.random() * 5 + 3 + "s";
+    const drift = (Math.random() * 100 - 50) + "px";
+    
+    bubble.classList.add('bubble');
+    bubble.style.width = size;
+    bubble.style.height = size;
+    bubble.style.left = Math.random() * 100 + "vw";
+    bubble.style.setProperty('--time', speed);
+    bubble.style.setProperty('--distance', drift);
+
+    bubbleContainer.appendChild(bubble);
+
+    // Hapus gelembung setelah animasi selesai agar tidak membebani memori
+    setTimeout(() => {
+        bubble.remove();
+    }, 8000);
+}
+
+// Buat gelembung setiap 500 milidetik
+setInterval(createBubble, 500);
+
+// Interaksi tambahan: Klik untuk membuat efek riak kecil (opsional)
+window.addEventListener('click', (e) => {
+    const ripple = document.createElement('div');
+    ripple.className = 'bubble';
+    ripple.style.width = '20px';
+    ripple.style.height = '20px';
+    ripple.style.left = e.clientX + 'px';
+    ripple.style.top = e.clientY + 'px';
+    ripple.style.background = 'white';
+    bubbleContainer.appendChild(ripple);
+    
+    setTimeout(() => ripple.remove(), 2000);
+});
